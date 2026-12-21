@@ -25,14 +25,14 @@ Follow the steps **in order, top to bottom**. Every command is something you cop
                     ▼          ▼          ▲          (⚑ MARK + notes back)   :8085/remote.html
            ┌──────────────┐ ┌──────────┐ ┌────────────────────────┐
            │    MTC-30    │ │   QLab   │ │ QLab / Companion / etc │
-           │ 10.10.11.226 │ │ this Mac │ │ → /play /stop /next    │
+           │ 10.10.60.21  │ │ this Mac │ │ → /play /stop /next    │
            └──────────────┘ └──────────┘ └────────────────────────┘
                                           OSC remote control (in)
 ```
 
 - **Cue sheet** — the web page with the big clock and the list of cues.
 - **Relay** — a small program that takes the clock from the cue sheet and sends it out to the gear.
-- **MTC-30** — the DOREMiDi timecode box at `10.10.11.226`. It follows the cue sheet's clock (Art-Net timecode). If its Art-Net output is on, the big clock shows the box's own time.
+- **MTC-30** — the DOREMiDi timecode box at `10.10.60.21`. It follows the cue sheet's clock (Art-Net timecode). If its Art-Net output is on, the big clock shows the box's own time.
 - **QLab** — when the clock reaches a cue, QLab gets told to **start the cue with the same number**.
 - **Phones** — the crew opens a page on their phone to follow the clock and cues, and to drop ⚑ markers with notes. They can't move the show.
 
@@ -54,9 +54,9 @@ Skip this whole section if the show Mac is already set up.
    ```
    If the Mac asks to install "command line developer tools", click **Install**, wait, then run the line again.
 4. **QLab** 🎼 — installed, and in your workspace: **Workspace Settings → Network → OSC access ON**. Number your QLab cues the **same as the Cue# column** in the cue sheet (e.g. `12`).
-5. **Network** 🌐 — the Mac must be plugged into the show network (`10.10.11.x`). Check it can see the MTC-30:
+5. **Network** 🌐 — the Mac must be plugged into the show network (`10.10.60.x`). Check it can see the MTC-30:
    ```bash
-   ping -c 3 10.10.11.226
+   ping -c 3 10.10.60.21
    ```
    ✅ Lines with `time=… ms` = good. ❌ `Request timeout` = wrong network / cable.
 
@@ -85,7 +85,7 @@ cd ~/Documents/Git/Show_Timecode && docker compose up -d --force-recreate cueshe
 In Terminal, paste:
 
 ```bash
-cd ~/Documents/Git/Show_Timecode && uv run --with websockets python3 tc_relay.py --artnet-out 10.10.11.226 --artnet --artnet-src 10.10.11.226 --qlab 127.0.0.1 --osc-in 9000
+cd ~/Documents/Git/Show_Timecode && uv run --with websockets python3 tc_relay.py --artnet-out 10.10.60.21 --artnet --artnet-src 10.10.60.21 --qlab 127.0.0.1 --osc-in 9000
 ```
 
 ✅ You should see something like:
@@ -93,9 +93,9 @@ cd ~/Documents/Git/Show_Timecode && uv run --with websockets python3 tc_relay.py
 ```
 [qlab] /cue/<cue#>/start → 127.0.0.1:53000
 [ws] broadcasting on ws://0.0.0.0:8765
-[tc-out] Art-Net 10.10.11.226 · OSC QLab 127.0.0.1:53000 — driven by the cue sheet's Manual transport
+[tc-out] Art-Net 10.10.60.21 · OSC QLab 127.0.0.1:53000 — driven by the cue sheet's Manual transport
 [osc-in] listening on udp/9000: ...
-[artnet] listening on udp/6454 from 10.10.11.226
+[artnet] listening on udp/6454 from 10.10.60.21
 [artnet] Manual mode: incoming TC is shown on the page as the device's time ...
 ```
 
@@ -117,7 +117,7 @@ In the **Chase** bar (just under the big clock):
 
 1. **Source** dropdown → choose **Manual**
 2. Next to it, the box should already say `ws://localhost:8765` — click **⇢ TC OUT**
-3. ✅ The dot turns **🔵 blue** and a message says `TC OUT → Art-Net 10.10.11.226 · OSC QLab …`
+3. ✅ The dot turns **🔵 blue** and a message says `TC OUT → Art-Net 10.10.60.21 · OSC QLab …`
 
 ### 7️⃣ Run the show 🎉
 
@@ -184,7 +184,7 @@ Follow the show on your phone: big clock, **NOW / NEXT** with their notes, the *
    ```bash
    ipconfig getifaddr en8 || ipconfig getifaddr en0
    ```
-   (e.g. `10.10.11.209`)
+   (e.g. `10.10.60.99`)
 3. On the phone (same network / Wi-Fi as the show Mac), open **`http://<that address>:8085/remote.html`**
 4. A popup asks **Who's marking?** — type your name (e.g. `SM`, `LX`) → **Continue**. The phone remembers it; next time just tap **Continue**. Change it any time with the **Marking as … ✎** chip.
 5. ✅ The pill at the top turns **🔵 blue** and the clock follows the show. Tip: *Share → Add to Home Screen* to open it like an app.
@@ -196,7 +196,7 @@ Follow the show on your phone: big clock, **NOW / NEXT** with their notes, the *
 
 - **⚑ MARK** on the phone = ⚑ MARK on the Mac: the marker is taken at the show clock, named after the running cue, and shows on every screen. It only works while the clock is running or paused — otherwise the phone says *Not captured*.
 - **Notes:** right after ⚑ MARK a sheet asks *add a note?* — type it → **Save note**, or **Skip** (the marker is already taken, typing never delays it). Tap any marker later to add or edit its note. Notes show on every phone and in the Mac's marker panel, where you can also edit them (click *add note…*).
-- **Who made it:** the name from the popup. Every marker shows **by …** on the Mac and on the phones: your name, **Mac** for the Mac's own ⚑ MARK / Space, or **device 10.10.11.x** if the phone had no name set. The name is whatever people type — it's a label, not a login.
+- **Who made it:** the name from the popup. Every marker shows **by …** on the Mac and on the phones: your name, **Mac** for the Mac's own ⚑ MARK / Space, or **device 10.10.60.x** if the phone had no name set. The name is whatever people type — it's a label, not a login.
 - Yellow message *"Waiting for the cue sheet"* → on the Mac click **⇢ TC OUT** (and check Source is **Manual**).
 - The pill says *offline · retrying* → the relay isn't running (step 3️⃣) or the phone is on another network.
 - To **control** the show from a phone or Stream Deck, use OSC (next sections) — e.g. TouchOSC / Companion.
@@ -209,7 +209,7 @@ Follow the show on your phone: big clock, **NOW / NEXT** with their notes, the *
    ```bash
    ipconfig getifaddr en8 || ipconfig getifaddr en0
    ```
-   (e.g. `10.10.11.209`)
+   (e.g. `10.10.60.99`)
 2. On the other device, open `http://<that address>:8085` (for a phone, the **📲 Phone view** above is easier)
 3. **Source → WebSocket**, type `ws://<that address>:8765`, **Connect** → it follows the show clock and shows the same cue sheet edits.
 
@@ -241,9 +241,9 @@ Use this when the **MTC-30 generates** the timecode and the cue sheet (and QLab)
 2. On the **MTC-30**: set it to **generate** timecode and turn on **Art-Net output**.
 3. Start the relay in Art-Net listen mode (instead of step 3️⃣):
    ```bash
-   cd ~/Documents/Git/Show_Timecode && uv run --with websockets python3 tc_relay.py --artnet --artnet-src 10.10.11.226 --qlab 127.0.0.1
+   cd ~/Documents/Git/Show_Timecode && uv run --with websockets python3 tc_relay.py --artnet --artnet-src 10.10.60.21 --qlab 127.0.0.1
    ```
-   ✅ When the MTC-30 runs you'll see `[artnet] timecode from 10.10.11.226 @ 30 fps`.
+   ✅ When the MTC-30 runs you'll see `[artnet] timecode from 10.10.60.21 @ 30 fps`.
 4. Cue sheet: **Source → WebSocket**, type `ws://localhost:8765`, **Connect**. The clock turns **🔵 blue** and follows the MTC-30. QLab still gets its cues.
 
 > ⚠️ In this mode start/stop the clock **on the MTC-30**. Don't use **⇢ TC OUT** / Manual, and don't add `--artnet-out` — the Mac and the box would send timecode to each other.
@@ -278,7 +278,7 @@ Use this only if **Horae** generates the timecode and the cue sheet just follows
 | `command not found: uv` | uv not installed, or Terminal not reopened | One-time setup step 2, then **reopen Terminal** |
 | **⇢ TC OUT** says *relay unreachable* | Relay window closed / not started | Step 3️⃣ |
 | Clock stays `--:--:--:--` | Clock not started | Press **▶ START** (Source must be **Manual**) |
-| MTC-30 doesn't follow | Not on the network, not in Art-Net mode, or the box is stuck | `ping -c 3 10.10.11.226` · set MTC-30 source to **Art-Net** · check the TC OUT dot is 🔵 · still nothing? **Turn the MTC-30 off and on again** (fixes a stuck box) |
+| MTC-30 doesn't follow | Not on the network, not in Art-Net mode, or the box is stuck | `ping -c 3 10.10.60.21` · set MTC-30 source to **Art-Net** · check the TC OUT dot is 🔵 · still nothing? **Turn the MTC-30 off and on again** (fixes a stuck box) |
 | QLab doesn't start cues | QLab closed, OSC off, or numbers don't match | QLab open · OSC access ON · QLab cue number = **Cue#** in the cue sheet |
 | QLab cue fires but it's the wrong one | Cue numbers differ | Make QLab's cue number exactly the cue sheet's **Cue#** |
 | Cues never turn green | Wrong Act selected | **Act** dropdown must match the act you're playing |
@@ -365,10 +365,10 @@ Listens for **ArtTimeCode** (OpCode `0x9700`) on UDP **6454**. No MIDI driver, n
 
 ```bash
 python3 tc_relay.py --artnet
-python3 tc_relay.py --artnet --artnet-src 10.10.11.226   # only this sender (others on the net are ignored)
+python3 tc_relay.py --artnet --artnet-src 10.10.60.21   # only this sender (others on the net are ignored)
 ```
 
-On the **DOREMiDi Timecode Center (MTC-30)**, enable Art-Net TimeCode output — it broadcasts to the subnet (e.g. `10.10.11.255`). The relay logs `[artnet] timecode from <ip> @ <fps> fps` on the first packet, so you know it's hearing it.
+On the **DOREMiDi Timecode Center (MTC-30)**, enable Art-Net TimeCode output — it broadcasts to the subnet (e.g. `10.10.60.255`). The relay logs `[artnet] timecode from <ip> @ <fps> fps` on the first packet, so you know it's hearing it.
 
 - Port 6454 is opened with `SO_REUSEPORT`, so a lighting app on the same machine can still listen to Art-Net.
 - The machine running the relay must be on the **same subnet** as the sender (broadcast doesn't cross routers).
@@ -381,9 +381,9 @@ On the **DOREMiDi Timecode Center (MTC-30)**, enable Art-Net TimeCode output —
 The cue sheet's **Manual** transport (▶ START / ■ STOP / ±1s / typed start TC) drives an ArtTimeCode stream that the relay sends to the network, so a reader like the **MTC-30** chases the cue sheet instead of the other way round.
 
 ```bash
-python3 tc_relay.py --artnet-out 10.10.11.255              # broadcast to the show subnet
-python3 tc_relay.py --artnet-out 10.10.11.226              # or unicast to the MTC-30 only
-python3 tc_relay.py --artnet-out 10.10.11.226 --artnet --artnet-src 10.10.11.226   # + show the MTC-30's own time
+python3 tc_relay.py --artnet-out 10.10.60.255              # broadcast to the show subnet
+python3 tc_relay.py --artnet-out 10.10.60.21              # or unicast to the MTC-30 only
+python3 tc_relay.py --artnet-out 10.10.60.21 --artnet --artnet-src 10.10.60.21   # + show the MTC-30's own time
 ```
 
 In the cue sheet:
@@ -408,9 +408,9 @@ In the cue sheet:
 Plain UDP OSC 1.0, no extra Python packages. Combine freely with any other mode.
 
 ```bash
-python3 tc_relay.py --artnet-out 10.10.11.226 --osc-out 10.10.11.50:53000      # MTC-30 + OSC to one target
-python3 tc_relay.py --mtc "IAC" --osc-out 10.10.11.50:53000 --osc-out 127.0.0.1:9001   # several targets
-python3 tc_relay.py --artnet-out 10.10.11.226 --osc-in 9000                    # remote control on udp/9000
+python3 tc_relay.py --artnet-out 10.10.60.21 --osc-out 10.10.60.50:53000      # MTC-30 + OSC to one target
+python3 tc_relay.py --mtc "IAC" --osc-out 10.10.60.50:53000 --osc-out 127.0.0.1:9001   # several targets
+python3 tc_relay.py --artnet-out 10.10.60.21 --osc-in 9000                    # remote control on udp/9000
 ```
 
 **OSC OUT — timecode** (`--osc-out IP:PORT`, repeatable)
@@ -426,8 +426,8 @@ python3 tc_relay.py --artnet-out 10.10.11.226 --osc-in 9000                    #
 **QLab** (`--qlab IP[:PORT]`, port 53000 default, repeatable)
 
 ```bash
-python3 tc_relay.py --artnet-out 10.10.11.226 --qlab 127.0.0.1                  # QLab on this Mac
-python3 tc_relay.py --artnet-out 10.10.11.226 --qlab 10.10.11.40 --qlab-pass 1234   # QLab elsewhere, with OSC passcode
+python3 tc_relay.py --artnet-out 10.10.60.21 --qlab 127.0.0.1                  # QLab on this Mac
+python3 tc_relay.py --artnet-out 10.10.60.21 --qlab 10.10.60.40 --qlab-pass 1234   # QLab elsewhere, with OSC passcode
 ```
 
 - When a cue goes live, QLab gets **`/cue/<cue#>/start`**. Number the QLab cues the same as the **Cue#** column (e.g. `12`, `LX12`).
@@ -633,18 +633,18 @@ Change `--mtc "MOTU"` to `--mtc "TimeCore"` (or whatever the RTP-MIDI session/po
 
 | Mode | Command |
 |---|---|
-| **Show day (Quick Start step 3️⃣)** | `python3 tc_relay.py --artnet-out 10.10.11.226 --artnet --artnet-src 10.10.11.226 --qlab 127.0.0.1 --osc-in 9000` |
-| MTC-30 TC + its own time back in the big clock | `python3 tc_relay.py --artnet-out 10.10.11.226 --artnet --artnet-src 10.10.11.226` |
+| **Show day (Quick Start step 3️⃣)** | `python3 tc_relay.py --artnet-out 10.10.60.21 --artnet --artnet-src 10.10.60.21 --qlab 127.0.0.1 --osc-in 9000` |
+| MTC-30 TC + its own time back in the big clock | `python3 tc_relay.py --artnet-out 10.10.60.21 --artnet --artnet-src 10.10.60.21` |
 | MTC from MOTU interface | `python3 tc_relay.py --mtc "MOTU"` |
 | MTC over RTP-MIDI (Horae/TimeCore) | `python3 tc_relay.py --mtc "TimeCore"` |
 | MTC, custom WS port | `python3 tc_relay.py --mtc "USB MIDI" --ws-port 9000` |
 | Art-Net Timecode (MTC-30, etc.) | `python3 tc_relay.py --artnet` |
-| Art-Net, one sender only | `python3 tc_relay.py --artnet --artnet-src 10.10.11.226` |
-| Art-Net OUT from Manual transport | `python3 tc_relay.py --artnet-out 10.10.11.255` |
-| Art-Net OUT, unicast to MTC-30 | `python3 tc_relay.py --artnet-out 10.10.11.226` |
-| OSC OUT (TC + cue fires) | `python3 tc_relay.py --artnet-out 10.10.11.226 --osc-out 10.10.11.50:53000` |
-| QLab cue fires (QLab on this Mac) | `python3 tc_relay.py --artnet-out 10.10.11.226 --qlab 127.0.0.1` |
-| OSC IN remote transport | `python3 tc_relay.py --artnet-out 10.10.11.226 --osc-in 9000` |
+| Art-Net, one sender only | `python3 tc_relay.py --artnet --artnet-src 10.10.60.21` |
+| Art-Net OUT from Manual transport | `python3 tc_relay.py --artnet-out 10.10.60.255` |
+| Art-Net OUT, unicast to MTC-30 | `python3 tc_relay.py --artnet-out 10.10.60.21` |
+| OSC OUT (TC + cue fires) | `python3 tc_relay.py --artnet-out 10.10.60.21 --osc-out 10.10.60.50:53000` |
+| QLab cue fires (QLab on this Mac) | `python3 tc_relay.py --artnet-out 10.10.60.21 --qlab 127.0.0.1` |
+| OSC IN remote transport | `python3 tc_relay.py --artnet-out 10.10.60.21 --osc-in 9000` |
 | Free-run from 1h | `python3 tc_relay.py --fake 01:00:00:00` |
 | Free-run, 25fps | `python3 tc_relay.py --fake 00:59:50:00 --fps 25` |
 
