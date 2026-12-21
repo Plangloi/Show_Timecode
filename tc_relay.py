@@ -287,7 +287,10 @@ async def artnet_source(port, src_filter=None):
     await loop.create_datagram_endpoint(Proto, sock=sock)
     print(f"[artnet] listening on udp/{port}" + (f" from {src_filter}" if src_filter else ""))
 
-    if manual_out:
+    # Only with --artnet-out is the box's TC feedback (the cue sheet is master). --qlab / --osc-out /
+    # --osc-in alone also create manual_out, but then the box is the show clock.
+    feedback = bool(manual_out and manual_out.dest)
+    if feedback:
         print("[artnet] Manual mode: incoming TC is shown on the page as the device's time (big clock), "
               "the cue sheet stays the master")
     last, seen, last_sent = None, set(), 0.0
@@ -298,7 +301,7 @@ async def artnet_source(port, src_filter=None):
         if (src, fps) not in seen:
             seen.add((src, fps))
             print(f"[artnet] timecode from {src} @ {fps} fps")
-        if manual_out:                       # with --artnet-out: the box's TC is feedback, not the show clock
+        if feedback:                         # with --artnet-out: the box's TC is feedback, not the show clock
             now = time.monotonic()
             if tc != last or now - last_sent > 0.25:   # keep a held frame alive so the page knows it's live
                 last, last_sent = tc, now
