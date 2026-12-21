@@ -22,12 +22,12 @@ no MIDI driver or session to join, just be on the same subnet:
 
 Art-Net Timecode OUT — the cue sheet's Manual transport (START/STOP/±1s) drives
 an ArtTimeCode stream generated here, e.g. to make an MTC-30 chase it:
-    ./tc_relay.py --artnet-out 10.10.11.255            # subnet broadcast
+    ./tc_relay.py --artnet-out 10.10.60.255            # subnet broadcast
     ./tc_relay.py --artnet --artnet-out 10.10.60.21   # unicast, and keep listening
 
 OSC — send TC + cue fires out, take remote transport in (no extra deps):
-    ./tc_relay.py --artnet-out 10.10.60.21 --osc-out 10.10.11.50:53000   # /tc + /cue/go
-    ./tc_relay.py --fake 01:00:00:00 --osc-out 127.0.0.1:9001 --osc-out 10.10.11.60:8000
+    ./tc_relay.py --artnet-out 10.10.60.21 --osc-out 10.10.60.50:53000   # /tc + /cue/go
+    ./tc_relay.py --fake 01:00:00:00 --osc-out 127.0.0.1:9001 --osc-out 10.10.60.60:8000
     ./tc_relay.py --artnet-out 10.10.60.21 --osc-in 9000   # /play /stop /locate /cue /next /prev
     ./tc_relay.py --artnet-out 10.10.60.21 --qlab 127.0.0.1   # cue goes live → QLab /cue/<cue#>/start
 
@@ -445,7 +445,7 @@ async def main():
     ap.add_argument("--artnet-port", type=int, default=6454)
     ap.add_argument("--artnet-src", metavar="IP", help="Only accept Art-Net TC from this sender")
     ap.add_argument("--artnet-out", metavar="IP", help="Send Art-Net TC driven by the cue sheet's Manual transport "
-                                                       "(subnet broadcast like 10.10.11.255, or a device IP)")
+                                                       "(subnet broadcast like 10.10.60.255, or a device IP)")
     ap.add_argument("--osc-out", metavar="IP:PORT", type=_hostport, action="append",
                     help="Send OSC /tc + cue fires to this target (repeatable)")
     ap.add_argument("--osc-tc-addr", default="/tc", help="OSC address for timecode (default /tc)")
